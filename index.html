@@ -22,11 +22,12 @@ button,input{font:inherit;color:inherit}
 .rib{position:fixed;top:0;left:0;right:0;height:14px;background:url(assets/birsh-h.png) left center/auto 14px repeat-x;z-index:3}
 .top{margin-top:34px;height:90px;flex:none}
 .main{flex:1;width:100%;padding:0 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.scene{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:0;width:min(100vw,900px);aspect-ratio:1600/580;pointer-events:none}
-.scene .front{position:absolute;inset:0;background:url(assets/scene-phone.webp) center bottom/100% auto no-repeat}
-.scene .sun{position:absolute;left:39.5%;top:43%;width:23%;aspect-ratio:1;animation:spin 150s linear infinite;will-change:transform}
+.scene{position:fixed;left:50%;bottom:-140px;transform:translateX(-50%);z-index:0;width:min(100vw,900px);height:calc(min(100vw,900px)*0.3625 + 140px);pointer-events:none}
+.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:141px;background:url(assets/scene-phone.webp) center bottom/100% 520% no-repeat;transform:scaleY(-1)}
+.scene .front{position:absolute;left:0;right:0;top:0;bottom:140px;background:url(assets/scene-phone.webp) center bottom/100% auto no-repeat}
+.scene .sun{position:absolute;left:39.5%;top:calc((100% - 140px)*.43);width:23%;aspect-ratio:1;animation:spin 150s linear infinite;will-change:transform}
 @keyframes spin{to{transform:rotate(360deg)}}
-html{background:linear-gradient(#F8F1DF 0 50%,#9a8c74 50% 100%);min-height:100%}
+html{background:linear-gradient(#F8F1DF 0 50%,#7d7d74 50% 100%);min-height:100%}
 .pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* lobby */

@@ -67,7 +67,7 @@ body.showwin .wt{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) .9s both}body.sho
 .rk sup{position:absolute;left:100%;top:.02em;font-size:.42em;line-height:1;margin-left:.06em}
 .p1 .rk{width:84px;height:84px}.p1 .rk span{color:var(--red);font-size:42px}.p2 .rk span{color:var(--green)}.p3 .rk span{color:#1d1814}
 .nm{font-size:30px;font-weight:700;margin-top:4px;color:#fff;direction:rtl;max-width:100%;overflow-wrap:anywhere;line-height:1.3}.p1 .nm{font-size:36px}
-.sc{margin-top:4px;font-size:24px;font-weight:700;color:#fff6e4}
+.sc{margin-top:4px;font-size:26px;font-weight:700;color:#fff6e4}.sc small{font-size:15px;font-weight:600;opacity:.85}.cc{font-size:14px;font-weight:500;color:#fff6e4;opacity:.8;margin-top:2px}
 .pc.empty .nm{opacity:.5}
 body.showwin .pc{animation:popIn .8s cubic-bezier(.2,1.3,.4,1) both}
 body.showwin .p3{animation-delay:1.7s}body.showwin .p2{animation-delay:2.9s}
@@ -126,10 +126,10 @@ const B=document.body;
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
 function qr(){if(!B.classList.contains("showwin"))B.classList.toggle("play")}
 let top3=null;
-async function loadTop(){try{const r=await fetch(API+"?top=3",{cache:"no-store"});const j=await r.json();if(j.ok&&Array.isArray(j.top))top3=j.top}catch(e){}return top3||[]}
+async function loadTop(){try{const r=await fetch(API+"?all=1",{cache:"no-store"});const j=await r.json();if(j.ok&&Array.isArray(j.board))top3=j.board.slice(0,3)}catch(e){}return top3||[]}
 loadTop();setInterval(()=>{if(!B.classList.contains("showwin"))loadTop()},20000);
 function podium(list){const sfx=["st","nd","rd"],cls=["p1","p2","p3"];
-  const card=i=>{const r=list[i];return `<div class="pc ${cls[i]}${r?"":" empty"}"><div class="rk"><span>${i+1}<sup>${sfx[i]}</sup></span></div><div class="nm">${r?esc(r.t):"—"}</div><div class="sc">${r?r.c+"/10":""}</div></div>`};
+  const card=i=>{const r=list[i];return `<div class="pc ${cls[i]}${r?"":" empty"}"><div class="rk"><span>${i+1}<sup>${sfx[i]}</sup></span></div><div class="nm">${r?esc(r.t):"—"}</div><div class="sc">${r?Math.max(0,Math.round(1100*r.c-(r.ms||0)/150)).toLocaleString("en-US")+" <small>pts</small>":""}</div><div class="cc">${r?r.c+"/10 correct":""}</div></div>`};
   document.getElementById("pod").innerHTML=card(1)+card(0)+card(2)}
 function replayPress(){document.querySelectorAll(".press,.stamp").forEach(el=>{el.style.animation="none";void el.offsetWidth;el.style.animation=""})}
 let busy=false;

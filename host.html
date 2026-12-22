@@ -53,12 +53,13 @@ h2{font-size:18px;font-weight:700;margin:28px 0 10px}
 const API="https://script.google.com/macros/s/AKfycbyirSQNg0GjVq7l4HTzw6fCQcEHB9GnHm9ilKOL71g_7FaUr3oBhySd2Mat4x5YikY/exec";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const secs=ms=>(ms/1000).toFixed(2);
+const pts=r=>Math.max(0,Math.round(1100*r.c-(r.ms||0)/150)).toLocaleString("en-US");
 function render(b){
   const sfx=["st","nd","rd"];
-  document.getElementById("top").innerHTML=b.length?b.slice(0,3).map((r,i)=>`<div class="w w${i+1}"><div class="rk"><span>${i+1}</span></div><div><div class="nm">${esc(r.t)}</div><div class="meta"><b>${r.c}/10</b> · ${secs(r.ms)} ثانية</div></div><div class="code">${esc(r.code||"")}</div></div>`).join("")
+  document.getElementById("top").innerHTML=b.length?b.slice(0,3).map((r,i)=>`<div class="w w${i+1}"><div class="rk"><span>${i+1}</span></div><div><div class="nm">${esc(r.t)}</div><div class="meta"><b>${pts(r)} نقطة</b> · ${r.c}/10 · ${secs(r.ms)} ث</div></div><div class="code">${esc(r.code||"")}</div></div>`).join("")
     :'<div class="w empty">لسه محدش خلّص، النتائج هتظهر هنا لوحدها</div>';
   const rest=b.slice(3);
-  document.getElementById("list").innerHTML=rest.length?rest.map((r,i)=>`<div class="row"><span class="n">${i+4}</span><span class="t">${esc(r.t)}</span><span class="s">${r.c}/10<small>${secs(r.ms)}</small></span><span class="c">${esc(r.code||"")}</span></div>`).join(""):'<div class="none">—</div>';
+  document.getElementById("list").innerHTML=rest.length?rest.map((r,i)=>`<div class="row"><span class="n">${i+4}</span><span class="t">${esc(r.t)}</span><span class="s">${pts(r)}<small>${r.c}/10 · ${secs(r.ms)} ث</small></span><span class="c">${esc(r.code||"")}</span></div>`).join(""):'<div class="none">—</div>';
 }
 async function tick(){const dot=document.getElementById("dot"),u=document.getElementById("upd");
   try{const r=await fetch(API+"?all=1",{cache:"no-store"});const j=await r.json();if(!j.ok)throw 0;render(j.board||[]);

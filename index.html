@@ -16,18 +16,44 @@
 *{box-sizing:border-box;margin:0}
 :root{--ink:#16120F;--soft:#6A4A15;--line:#B49A64;--line2:#e3d7ba;--red:#B0122B;--green:#005A24;--paper:#fffdf8}
 html{background:#F8F1DF}
-body{font-family:Messiri,serif;color:var(--ink);background:#F8F1DF url(assets/linen.jpg);background-size:560px auto;background-blend-mode:multiply;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{font-family:Messiri,serif;color:var(--ink);background-color:#8f8670;background-image:url(assets/linen.jpg),linear-gradient(#F8F1DF,#F8F1DF);background-size:560px auto,auto;background-blend-mode:multiply,normal;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button,input{font:inherit;color:inherit}
-.page{min-height:100vh;min-height:100lvh;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;max-width:480px;margin:0 auto;padding-bottom:calc(min(100vw,900px)*0.3625 + env(safe-area-inset-bottom))}
+.page{overflow-x:clip;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;max-width:480px;margin:0 auto;padding-bottom:calc(min(100vw,900px)*0.3625 + env(safe-area-inset-bottom))}
 .rib{position:fixed;top:0;left:0;right:0;height:14px;background:url(assets/birsh-h.png) left center/auto 14px repeat-x;z-index:3}
 .top{margin-top:34px;height:90px;flex:none}
+.page.withsig{padding-bottom:calc(min(100vw,900px)*0.3625 + 34px + env(safe-area-inset-bottom))}
 .main{flex:1;width:100%;padding:0 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .scene{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:0;width:min(100vw,900px);aspect-ratio:1600/580;pointer-events:none;overflow:hidden}
 .scene .front{position:absolute;inset:0;background:url(assets/scene-phone.webp) center bottom/100% auto no-repeat}
-.scene .sun{position:absolute;left:39.5%;top:43%;width:23%;aspect-ratio:1;animation:spin 150s linear infinite;will-change:transform}
+.scene .sunw{position:absolute;left:39.5%;top:43%;width:23%;aspect-ratio:1;transition:transform 1s cubic-bezier(.3,0,.2,1)}
+.scene .sun{width:100%;height:100%;display:block;animation:spin 150s linear infinite;will-change:transform}
+.sig{position:absolute;left:0;right:0;bottom:calc(min(100vw,900px)*.3625 + 8px);z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:12.5px;color:var(--soft);letter-spacing:.02em;direction:ltr;pointer-events:none;transition:opacity .5s}
+.sig::before,.sig::after{content:"";height:1px;width:26px;background:var(--line)}
+body.q .sig{opacity:0}
+/* intro */
+.intro .rib{animation:ribIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ribIn{from{transform:translateY(-100%)}}
+.intro .top{animation:logoIn 1s cubic-bezier(.2,.8,.2,1) .35s both}
+@keyframes logoIn{from{opacity:0;transform:scale(.88)}}
+.intro .scene .front{animation:wipe 1.5s cubic-bezier(.65,0,.35,1) .9s both}
+@keyframes wipe{from{clip-path:inset(0 50% 0 50%);transform:translateY(14px);opacity:.2}to{clip-path:inset(0 0 0 0);transform:none;opacity:1}}
+.intro .scene .sunw{animation:sunUp 1s cubic-bezier(.2,.8,.2,1) 2s both}
+@keyframes sunUp{from{transform:translateY(45%);opacity:0}}
+.intro .sig{animation:fadeIn .8s ease 2.5s both}
+@keyframes fadeIn{from{opacity:0}}
+.intro .h1,.intro .sub{animation:pop .7s cubic-bezier(.2,.8,.2,1) 2.7s both}.intro .sub{animation-delay:2.85s}
+.intro form{animation:pop .7s cubic-bezier(.2,.8,.2,1) 3.1s both}
+.btn.pulse{animation:pulse 1.9s ease-out infinite}.intro .btn.pulse{animation-delay:3.9s}
+@keyframes pulse{0%{box-shadow:0 8px 18px rgba(176,18,43,.22),0 0 0 0 rgba(176,18,43,.45)}70%{box-shadow:0 8px 18px rgba(176,18,43,.22),0 0 0 14px rgba(176,18,43,0)}100%{box-shadow:0 8px 18px rgba(176,18,43,.22),0 0 0 0 rgba(176,18,43,0)}}
+/* question transition */
+.qmain.out{animation:qout .36s cubic-bezier(.5,0,.75,0) both}
+@keyframes qout{to{opacity:0;transform:translateX(70%)}}
+.qmain.in{animation:qin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes qin{from{opacity:0;transform:translateX(-45%)}}
+@media (prefers-reduced-motion:reduce){.intro *,.qmain{animation-duration:.01s!important;animation-delay:0s!important}}
 @keyframes spin{to{transform:rotate(360deg)}}
 html{background:linear-gradient(#F8F1DF 0 50%,#9a8f7a 50% 100%);min-height:100%;overscroll-behavior:none}
-body{min-height:100vh;min-height:100lvh;overscroll-behavior:none}
+body{min-height:100svh;min-height:100dvh;overscroll-behavior:none;position:relative}
 .pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* lobby */
@@ -58,11 +84,12 @@ form{width:100%;margin-top:34px}
 .ans.ch{background:var(--red);color:#fff;border-color:var(--red)}.ans.ch .dia{border-color:rgba(255,255,255,.6)}
 .ans.dim{opacity:.4}
 .lock{text-align:center;color:var(--soft);font-weight:600;margin-top:14px;min-height:1.6em}
-@media (max-height:740px){.qpage .scene{display:none}.qpage{padding-bottom:24px}}
-@media (max-height:620px){.scene{display:none}.page{padding-bottom:24px}}
+@media (max-height:740px){body.q .scene{display:none}.qpage{padding-bottom:24px}}
+@media (max-height:620px){.scene,.sig{display:none}.page{padding-bottom:24px}}
 /* end */
 .eyb{color:var(--soft);font-weight:500;font-size:16px}
 .nm{font-weight:700;font-size:32px;line-height:1.3;overflow-wrap:anywhere}
+.pts{margin:18px auto 0;display:flex;flex-direction:column;align-items:center}.pts small{font-weight:500;color:var(--soft);font-size:15px}.pts b{font-size:58px;line-height:1.1;color:var(--green);font-weight:700;direction:ltr}
 .sc{margin:20px auto 0;width:140px;height:140px;border-radius:50%;background:var(--paper);border:1px solid var(--line);box-shadow:0 0 0 7px rgba(201,180,138,.18);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .sc b{font-size:60px;line-height:1.05;color:var(--green);font-weight:700}.sc small{font-weight:500;color:var(--soft);font-size:15px}
 .lbl{margin-top:12px;font-weight:600;font-size:17px}
@@ -77,6 +104,8 @@ form{width:100%;margin-top:34px}
 <body>
 <div class="rib"></div>
 <div id="app"></div>
+<div class="sig">Connecting Global Innovation For Better Health</div>
+<div class="scene" aria-hidden="true"><div class="sunw" id="sunw"><img class="sun" src="assets/sun-full.webp" alt=""></div><div class="front"></div></div>
 <canvas id="cf"></canvas>
 <script>
 const API="https://script.google.com/macros/s/AKfycbyirSQNg0GjVq7l4HTzw6fCQcEHB9GnHm9ilKOL71g_7FaUr3oBhySd2Mat4x5YikY/exec";
@@ -104,7 +133,12 @@ function vcode(team,score){let h=2166136261;const s=normName(team)+"|"+score+"|l
 const ICO_ON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.2 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
 const ICO_OFF='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 const LOGO='<img class="top" src="assets/logo.png" alt="Leventis">';
-const SCENE='<div class="scene" aria-hidden="true"><img class="sun" src="assets/sun-full.webp" alt=""><div class="front"></div></div>';
+const SCENE='';
+let sunRot=0;const sunKick=()=>{sunRot+=150;const w=document.getElementById('sunw');if(w)w.style.transform='rotate('+sunRot+'deg)'};
+const view=v=>document.body.classList.toggle('q',v==='q');
+/* points: 1000 per correct answer + up to 100 for speed on each; 9 correct always beats 8 */
+const points=(c,ms)=>Math.max(0,Math.round(1100*c-ms/150));
+const fmt=n=>n.toLocaleString('en-US');
 
 /* ---------- sound ---------- */
 const SFX=(()=>{let ctx=null,master=null,music=null,bed=null,bytes=null,on=true;
@@ -135,11 +169,12 @@ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return
 const orderFor=i=>{const r=rng(S.seed);let o;for(let k=0;k<=i;k++)o=shuffleR([0,1,2,3],r);return o};
 
 /* ---------- lobby ---------- */
-function lobby(){
-  app.innerHTML=`<div class="page">${LOGO}<div class="main pop">
+function lobby(intro){
+  view("l");if(intro){document.body.classList.add("intro");setTimeout(()=>document.body.classList.remove("intro"),4200)}
+  app.innerHTML=`<div class="page withsig">${LOGO}<div class="main${intro?"":" pop"}">
     <div class="h1">تحدّي <span class="r">تاريخ</span> <span class="g">السودان</span></div>
     <div class="sub">عشرة أسئلة من تاريخ السودان العريق</div>
-    <form id="f" autocomplete="off"><input class="inp" id="nm" maxlength="24" placeholder="اكتب اسمك" required><button class="btn" id="go">ابدأ التحدي</button><div class="err" id="err" role="alert"></div></form>
+    <form id="f" autocomplete="off"><input class="inp" id="nm" maxlength="24" placeholder="اكتب اسمك" required><button class="btn pulse" id="go">ابدأ التحدي</button><div class="err" id="err" role="alert"></div></form>
   </div>${SCENE}</div>`;
   const f=document.getElementById("f"),nm=document.getElementById("nm"),go=document.getElementById("go"),err=document.getElementById("err");
   f.onsubmit=async e=>{e.preventDefault();const name=nm.value.trim().replace(/\s+/g," ");if(!name){nm.focus();return}err.textContent="";
@@ -152,14 +187,14 @@ function lobby(){
 
 /* ---------- question ---------- */
 let timer=null;
-function question(){
-  const q=QS[S.i],order=orderFor(S.i);S.inQ=S.i;save();
+function question(enter){
+  view("q");const q=QS[S.i],order=orderFor(S.i);S.inQ=S.i;save();
   const dots=QS.map((_,k)=>`<i class="${k<S.i?"d":k===S.i?"c":""}"></i>`).join("");
   app.innerHTML=`<div class="page qpage"><div class="qtop">
       <button class="mute" id="mute" aria-label="الصوت">${SFX.on?ICO_ON:ICO_OFF}</button>
       <div class="tm"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="none" stroke="#e6dcc2" stroke-width="3.5"/><circle class="bar" id="bar" cx="30" cy="30" r="27" fill="none" stroke="#005A24" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="0"/></svg><span id="t">${TIME}</span></div>
       <div class="prog">${dots}</div><div class="qn">السؤال ${S.i+1} من ${QS.length}</div></div>
-    <div class="qmain pop"><div class="q">${esc(q.q)}</div>
+    <div class="qmain ${enter?"in":"pop"}"><div class="q">${esc(q.q)}</div>
       <div class="answers">${order.map((k,p)=>`<button class="ans" data-k="${k}"><span class="dia"><span>${p+1}</span></span><span>${esc(q.a[k])}</span></button>`).join("")}</div>
       <div class="lock" id="lock" role="status"></div></div>${SCENE}</div>`;
   document.getElementById("mute").onclick=e=>{const on=SFX.toggle();e.currentTarget.innerHTML=on?ICO_ON:ICO_OFF;e.currentTarget.classList.toggle("off",!on)};
@@ -178,17 +213,17 @@ function question(){
     S.log.push(k);S.inQ=-1;S.i++;save();SFX.lock();
     app.querySelectorAll(".ans").forEach(b=>{b.disabled=true;if(b!==btn)b.classList.add("dim")});if(btn)btn.classList.add("ch");
     document.getElementById("lock").textContent=k<0?"انتهى الوقت":"✓ تم تسجيل إجابتك";
-    setTimeout(()=>S.i>=QS.length?finish():question(),k<0?1100:750)}
+    setTimeout(()=>{if(S.i>=QS.length){finish();return}const m=app.querySelector('.qmain');if(m)m.classList.add('out');sunKick();setTimeout(()=>question(true),340)},k<0?900:520)}
 }
 
 /* ---------- end ---------- */
 function finish(){S.v="end";save();SFX.stopBed();endScreen(true)}
 function endScreen(fresh){
-  const code=vcode(S.team,S.correct);
-  app.innerHTML=`<div class="page">${LOGO}<div class="main pop">
+  view("e");const code=vcode(S.team,S.correct);
+  app.innerHTML=`<div class="page withsig">${LOGO}<div class="main pop">
     <div class="eyb">اكتمل التحدي</div><div class="nm">${esc(S.team)}</div>
-    <div class="sc"><b>${S.correct}</b><small>من ${QS.length}</small></div>
-    <div class="lbl">إجابات صحيحة</div><div class="st" id="st" role="status"></div>
+    <div class="pts"><small>نقاطك</small><b>${fmt(points(S.correct,S.ms))}</b></div>
+    <div class="lbl">${S.correct===0?"لا توجد إجابات صحيحة":S.correct===1?"إجابة صحيحة واحدة":S.correct===2?"إجابتان صحيحتان":S.correct+" إجابات صحيحة"} من ${QS.length}</div><div class="st" id="st" role="status"></div>
     <div class="code"><small>رمز المشاركة</small><div>${code}</div></div>
     <div class="ann">يُعلَن الفائزون خلال الحفل</div></div>${SCENE}</div>`;
   if(fresh){confetti();SFX.fanfare()}
@@ -211,7 +246,7 @@ const RESET="#reset-leventis71";
 if(location.hash===RESET){try{localStorage.removeItem(KEY)}catch(e){}history.replaceState(null,"",location.pathname)}
 addEventListener("hashchange",()=>{if(location.hash===RESET){try{localStorage.removeItem(KEY)}catch(e){}location.replace(location.pathname)}});
 S=load();
-if(!S)lobby();
+if(!S)lobby(true);
 else if(S.v==="end")endScreen(false);
 else{if(S.inQ===S.i&&S.i<QS.length){S.log.push(-2);S.i++;S.inQ=-1;save()} /* left mid-question: that question counts as unanswered */
   S.i>=QS.length?finish():question()}

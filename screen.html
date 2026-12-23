@@ -169,6 +169,8 @@ const B=document.body;
 function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
 /* sound: the Leventis sting with the logo; then soft Sudanese music on repeat while the main screen is up.
    It fades out when the QR or the winners are shown, and fades back in on the main screen. */
+/* decode the big pictures while the screen is still blank, so the opening starts without a stutter */
+["L-water.webp","L-pyr.webp","L-pyrW.webp","L-hotel.webp","L-hotelW.webp","L-tower.webp","L-towerW.webp","logo-hd.png","sun-full.webp","n71.png","title.png","stamp.png","birsh.png"].forEach(n=>{const i=new Image();i.src="assets/"+n;i.decode&&i.decode().catch(()=>{})});
 const sting=new Audio("assets/sting.mp3"),music=new Audio("assets/music-loop.mp3");
 sting.preload=music.preload="auto";music.loop=true;const VOL=.25;let musicOn=false,fadeT=null;
 function fadeTo(v,ms){clearInterval(fadeT);const from=music.volume,t0=performance.now();

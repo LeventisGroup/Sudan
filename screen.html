@@ -28,8 +28,9 @@ img{display:block}
 .l-water{background-image:url(assets/L-water.webp)}.l-pyr{background-image:url(assets/L-pyr.webp)}.l-hotel{background-image:url(assets/L-hotel.webp)}.l-tower{background-image:url(assets/L-tower.webp)}.l-pyrW{background-image:url(assets/L-pyrW.webp)}.l-hotelW{background-image:url(assets/L-hotelW.webp)}.l-towerW{background-image:url(assets/L-towerW.webp)}
 #isig{display:none;position:absolute;left:0;right:0;top:640px;z-index:7;align-items:center;justify-content:center;gap:18px;font-weight:600;font-size:28px;color:#7A5A1C;letter-spacing:.02em;pointer-events:none}
 #isig::before,#isig::after{content:"";height:1.5px;width:90px;background:linear-gradient(90deg,transparent,#C9A75E)}#isig::after{transform:scaleX(-1)}
-body.intro #isig{display:flex;animation:isigIn 3.7s ease 2.9s both}
-@keyframes isigIn{0%{opacity:0;transform:translateY(10px)}18%{opacity:1;transform:none}84%{opacity:1}100%{opacity:0}}
+body.intro #isig{display:flex;animation:isigUp .8s ease 2.9s both}
+body.intro.go #isig{animation:isigOut .6s ease both}
+@keyframes isigUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes isigOut{from{opacity:1}to{opacity:0}}
 #shine{display:none;position:absolute;left:800px;top:52px;width:120px;height:156px;z-index:7;pointer-events:none;-webkit-mask:url(assets/logo-hd.png) center/100% 100% no-repeat;mask:url(assets/logo-hd.png) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 0 0/300% 100% no-repeat}
 
 .shimmer{position:absolute;left:0;right:0;bottom:0;height:62px;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:60% 100%;background-repeat:no-repeat;animation:shim 7s linear 3s infinite}
@@ -104,32 +105,38 @@ body.showwin .pc.rev::before{animation:sweep 1.1s ease .5s both}body.showwin .p1
 @keyframes glow{0%,100%{box-shadow:0 16px 34px rgba(40,25,10,.25),0 0 0 0 rgba(234,210,156,0)}50%{box-shadow:0 16px 34px rgba(40,25,10,.25),0 0 46px 10px rgba(234,190,110,.55)}}
 /* opens as blank linen; F (or the top-left corner) goes fullscreen and plays the opening */
 body.wait #stage{display:none}
-/* 1 the logo, presented alone with a light sweep, then it settles at the top */
-body.intro #logo{animation:logoBig 7.2s cubic-bezier(.6,0,.25,1) .3s both!important}
-body.intro #shine{display:block;animation:logoMove 7.2s cubic-bezier(.6,0,.25,1) .3s both,sweep3 1.2s ease-in-out 1.6s both}
-@keyframes logoBig{0%{opacity:0;transform:translateX(-50%) translateY(272px) scale(2.6)}9%{opacity:1;transform:translateX(-50%) translateY(272px) scale(2.6)}83%{transform:translateX(-50%) translateY(272px) scale(2.6)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
-@keyframes logoMove{0%,83%{transform:translateX(-50%) translateY(272px) scale(2.6)}100%{transform:translateX(-50%) translateY(0) scale(1)}}
+/* 1 the logo, presented alone with a light sweep; it waits there until the next press */
+body.intro #logo{animation:logoUp .7s ease .3s both!important}
+body.intro.go #logo{animation:logoSettle 1.2s cubic-bezier(.6,0,.25,1) both!important}
+@keyframes logoUp{from{opacity:0;transform:translateX(-50%) translateY(272px) scale(2.6)}to{opacity:1;transform:translateX(-50%) translateY(272px) scale(2.6)}}
+@keyframes logoSettle{from{transform:translateX(-50%) translateY(272px) scale(2.6)}to{transform:translateX(-50%) translateY(0) scale(1)}}
+body.intro #shine{display:block;transform:translateX(-50%) translateY(272px) scale(2.6);animation:sweep8 8s ease-in-out 1.6s infinite}
+body.intro.go #shine{display:none}
+@keyframes sweep8{0%{background-position:0 0}15%,100%{background-position:100% 0}}
 @keyframes sweep3{from{background-position:0 0}to{background-position:100% 0}}
+/* while the logo waits, the Sudan scene stays hidden */
+body.intro:not(.go) :is(.sceneBox,.band,.cols,.dv,.sig){visibility:hidden}
+body.intro:not(.go) :is(.band,.press,.stamp,.ink,.mk,.sig,.sun,.sun img,.front,.shimmer){animation:none!important}
 /* 2 the Nile, then each bank rises from behind the water with its own reflection */
-body.intro .l-water{animation:nileIn 1.3s cubic-bezier(.25,.8,.25,1) 7.9s both}
+body.intro.go .l-water{animation:nileIn 1.3s cubic-bezier(.25,.8,.25,1) 1.6s both}
 @keyframes nileIn{from{opacity:0;transform:scaleX(.6)}to{opacity:1;transform:none}}
-body.intro .l-pyr{animation:bankIn 1.6s cubic-bezier(.22,.9,.25,1) 8.8s both}body.intro .l-pyrW{animation:appear 1.2s ease 9.0s both}
-body.intro .l-hotel{animation:bankIn 1.6s cubic-bezier(.22,.9,.25,1) 9.8s both}body.intro .l-hotelW{animation:appear 1.2s ease 10.0s both}
-body.intro .l-tower{animation:bankIn 1.6s cubic-bezier(.22,.9,.25,1) 10.7s both}body.intro .l-towerW{animation:appear 1.2s ease 10.9s both}
+body.intro.go .l-pyr{animation:bankIn 1.6s cubic-bezier(.22,.9,.25,1) 2.5s both}body.intro.go .l-pyrW{animation:appear 1.2s ease 2.7s both}
+body.intro.go .l-hotel{animation:bankIn 1.6s cubic-bezier(.22,.9,.25,1) 3.5s both}body.intro.go .l-hotelW{animation:appear 1.2s ease 3.7s both}
+body.intro.go .l-tower{animation:bankIn 1.6s cubic-bezier(.22,.9,.25,1) 4.4s both}body.intro.go .l-towerW{animation:appear 1.2s ease 4.6s both}
 @keyframes bankIn{0%{opacity:0;transform:translateY(130px)}25%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 /* 3 the tabaq rises large from under the Nile, turning, then settles */
-body.intro .sun{animation:sunRise 2.6s cubic-bezier(.3,.7,.25,1) 11.8s both,appear .5s linear 11.8s both!important}
+body.intro.go .sun{animation:sunRise 2.6s cubic-bezier(.3,.7,.25,1) 5.5s both,appear .5s linear 5.5s both!important}
 @keyframes sunRise{0%{transform:translateY(330px) scale(1.85) rotate(-120deg)}55%{transform:translateY(0) scale(1.85) rotate(-35deg)}100%{transform:translateY(0) scale(1) rotate(0deg)}}
-body.intro .sun img{animation-delay:14.4s!important}
-body.intro .shimmer{animation:shim 7s linear 14.9s infinite,appear .6s linear 14.9s both!important}
+body.intro.go .sun img{animation-delay:8.1s!important}
+body.intro.go .shimmer{animation:shim 7s linear 8.6s infinite,appear .6s linear 8.6s both!important}
 /* 4 the bands, the 71, the title, the stamp, the slogan, one at a time */
-body.intro .band{animation-delay:14.6s!important}
-body.intro .mk .press{animation-delay:15.7s!important}
-body.intro .lead>img.press{animation:titleIn .9s cubic-bezier(.2,.8,.2,1) 16.7s both!important}
+body.intro.go .band{animation-delay:8.3s!important}
+body.intro.go .mk .press{animation-delay:9.4s!important}
+body.intro.go .lead>img.press{animation:titleIn .9s cubic-bezier(.2,.8,.2,1) 10.4s both!important}
 @keyframes titleIn{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
-body.intro .stamp{animation-delay:17.7s!important}body.intro .ink{animation-delay:18.24s!important}body.intro .mk{animation-delay:18.22s!important}
-body.intro .sig{animation-delay:18.9s!important}
+body.intro.go .stamp{animation-delay:11.4s!important}body.intro.go .ink{animation-delay:11.94s!important}body.intro.go .mk{animation-delay:11.92s!important}
+body.intro.go .sig{animation-delay:12.6s!important}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -179,8 +186,8 @@ function fadeTo(v,ms){clearInterval(fadeT);const from=music.volume,t0=performanc
     if(k>=1){clearInterval(fadeT);if(v===0)music.pause()}},40)}
 function mood(){if(!musicOn)return;const quiet=B.classList.contains("play")||B.classList.contains("showwin");fadeTo(quiet?0:VOL,quiet?1200:2000)}
 function start(){fit();B.classList.add("intro");B.classList.remove("wait");
-  setTimeout(()=>{try{sting.currentTime=0;sting.play().catch(()=>{})}catch(e){}},450);
-  setTimeout(()=>{musicOn=true;music.currentTime=0;mood()},7900)}
+  setTimeout(()=>{try{sting.currentTime=0;sting.play().catch(()=>{})}catch(e){}},450)}
+function go(){B.classList.add("go");setTimeout(()=>{musicOn=true;music.currentTime=0;mood()},1600)}
 
 let top3=null;
 async function loadTop(){try{const r=await fetch(API+"?all=1",{cache:"no-store"});const j=await r.json();if(j.ok&&Array.isArray(j.board))top3=j.board.slice(0,3)}catch(e){}return top3||[]}
@@ -192,7 +199,7 @@ function replayPress(){const d=[[".mk .press",".55s"],[".lead>img.press",".95s"]
   d.forEach(([q,t])=>document.querySelectorAll(q).forEach(el=>{el.style.animation="none";void el.offsetWidth;el.style.animation="";el.style.setProperty("animation-delay",t,"important")}))}
 /* F = fullscreen;  W or double-click the logo = winners on/off;  Left / Up / PageUp / Backspace = back */
 let busy=false,rv=0;
-async function winners(){if(busy||B.classList.contains("wait"))return;busy=true;
+async function winners(){if(busy||B.classList.contains("wait")||!B.classList.contains("go"))return;busy=true;
   if(!B.classList.contains("showwin")){const list=await loadTop();podium(list);rv=0;B.classList.add("showwin");mood()}
   else{B.classList.remove("showwin");B.classList.remove("play");rv=0;setTimeout(replayPress,700);mood()}
   setTimeout(()=>busy=false,700)}
@@ -201,9 +208,10 @@ function reveal(){const order=[".p3",".p2",".p1"];if(rv>=3)return;const el=docum
    On the winners page it reveals 3rd, then 2nd, then 1st.  Double-click the logo: winners page on / off. */
 function next(){if(busy)return;
   if(B.classList.contains("wait")){start();return}
+  if(!B.classList.contains("go")){go();return}
   if(B.classList.contains("showwin")){reveal();return}
   B.classList.toggle("play");mood()}
-function back(){if(B.classList.contains("wait"))return;
+function back(){if(B.classList.contains("wait")||!B.classList.contains("go"))return;
   if(B.classList.contains("showwin")){winners();return}
   if(B.classList.contains("play")){B.classList.remove("play");mood()}}
 document.querySelectorAll(".logoBtn").forEach(l=>l.addEventListener("dblclick",winners));

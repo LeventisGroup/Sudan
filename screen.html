@@ -26,15 +26,16 @@ img{display:block}
 .sun img{width:100%;height:100%;animation:spin 150s linear 2.7s infinite;will-change:transform}
 .front{position:absolute;inset:0;background:center bottom/100% auto no-repeat;will-change:transform,opacity}
 .l-water{background-image:url(assets/L-water.webp)}.l-pyr{background-image:url(assets/L-pyr.webp)}.l-hotel{background-image:url(assets/L-hotel.webp)}.l-tower{background-image:url(assets/L-tower.webp)}.l-pyrW{background-image:url(assets/L-pyrW.webp)}.l-hotelW{background-image:url(assets/L-hotelW.webp)}.l-towerW{background-image:url(assets/L-towerW.webp)}
-#isig{display:none;position:absolute;left:0;right:0;top:640px;z-index:7;align-items:center;justify-content:center;gap:18px;font-weight:600;font-size:28px;color:#7A5A1C;letter-spacing:.02em;pointer-events:none}
-#isig::before,#isig::after{content:"";height:1.5px;width:90px;background:linear-gradient(90deg,transparent,#C9A75E)}#isig::after{transform:scaleX(-1)}
+@font-face{font-family:LevSans;font-weight:500;src:url(assets/montserrat-500.woff2) format("woff2")}
+#isig{display:none;position:absolute;left:0;right:0;top:640px;z-index:7;align-items:center;justify-content:center;gap:18px;font-family:LevSans,sans-serif;font-weight:500;font-size:24px;color:#1E3264;letter-spacing:.06em;pointer-events:none}
+#isig::before,#isig::after{content:"";height:1.5px;width:90px;background:linear-gradient(90deg,transparent,rgba(30,50,100,.55))}#isig::after{transform:scaleX(-1)}
 body.intro #isig{display:flex;animation:isigUp .8s ease 2.9s both}
 body.intro.go #isig{animation:isigOut .6s ease both}
 @keyframes isigUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes isigOut{from{opacity:1}to{opacity:0}}
 #shine{display:none;position:absolute;left:800px;top:52px;width:120px;height:156px;z-index:7;pointer-events:none;-webkit-mask:url(assets/logo-hd.png) center/100% 100% no-repeat;mask:url(assets/logo-hd.png) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 0 0/300% 100% no-repeat}
 
 .shimmer{position:absolute;left:0;right:0;bottom:0;height:62px;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:60% 100%;background-repeat:no-repeat;animation:shim 7s linear 3s infinite}
-.sig{position:absolute;bottom:18px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:14px;font-weight:600;font-size:19px;color:#fff6e4;text-shadow:0 1px 6px rgba(0,0,0,.6);animation:fadeUp .9s ease 1.7s both}
+.sig{position:absolute;bottom:18px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:14px;font-family:LevSans,sans-serif;font-weight:500;font-size:17px;letter-spacing:.06em;color:#fff6e4;text-shadow:0 1px 6px rgba(0,0,0,.6);animation:fadeUp .9s ease 1.7s both}
 .sig::before,.sig::after{content:"";height:1.5px;width:80px;background:#ead29c;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 /* presentation */
 .cols{position:absolute;top:112px;left:180px;right:180px;height:400px;display:grid;grid-template-columns:1fr 1fr;align-items:center;transition:opacity .45s ease}
@@ -138,6 +139,7 @@ body.intro.go .lead>img.press{animation:titleIn .9s cubic-bezier(.2,.8,.2,1) 10.
 body.intro.go .stamp{animation-delay:11.4s!important}body.intro.go .ink{animation-delay:11.94s!important}body.intro.go .mk{animation-delay:11.92s!important}
 body.intro.go .sig{animation-delay:12.6s!important}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+#tip{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;background:rgba(30,50,100,.85);display:grid;place-items:center;opacity:0;transition:opacity .3s;z-index:50;pointer-events:none}#tip.on{opacity:1}#tip svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body class="wait">
@@ -216,7 +218,17 @@ function back(){if(B.classList.contains("wait")||!B.classList.contains("go"))ret
   if(B.classList.contains("play")){B.classList.remove("play");mood()}}
 document.querySelectorAll(".logoBtn").forEach(l=>l.addEventListener("dblclick",winners));
 document.getElementById("hotFs").onclick=fs;document.getElementById("hotQr").onclick=next;
+const tip=document.createElement("div");tip.id="tip";document.body.appendChild(tip);
+let muted=false;function mute(){muted=!muted;sting.muted=music.muted=muted;
+  tip.innerHTML=muted?'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  tip.className="on";clearTimeout(tip.t);tip.t=setTimeout(()=>tip.className="",1500)}
+function toLogo(){if(B.classList.contains("wait"))return;rv=0;B.classList.remove("showwin","play","go");
+  document.querySelectorAll("#pod .rev").forEach(e=>e.classList.remove("rev"));
+  document.querySelectorAll(".press,.stamp,.ink,.mk").forEach(el=>el.style.removeProperty("animation-delay"));
+  if(!B.classList.contains("intro")){B.classList.add("intro")}musicOn=false;fadeTo(0,1200)}
 addEventListener("keydown",e=>{const k=e.key;
+  if(k==="m"||k==="M"){mute();return}
+  if(k==="l"||k==="L"){toLogo();return}
   if(k==="f"||k==="F"){fs();return}
   if(k==="w"||k==="W"){winners();return}
   if(["Enter"," ","ArrowRight","ArrowDown","PageDown"].includes(k)){e.preventDefault();next();return}

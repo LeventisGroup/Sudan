@@ -115,16 +115,16 @@ const API="https://script.google.com/macros/s/AKfycbyirSQNg0GjVq7l4HTzw6fCQcEHB9
 const TIME=15, KEY="sudan71Game";
 // 10 questions, fixed order easy to hard; the first option is the correct one (options are shuffled on each phone)
 const QS=[
-{q:"متى نال السودان استقلاله؟",a:["1 يناير 1956","1 يناير 1955","1 يناير 1957","1 يناير 1954"]},
-{q:"أين يلتقي النيل الأزرق بالنيل الأبيض؟",a:["الخرطوم","عطبرة","كوستي","ود مدني"]},
-{q:"من قائد الثورة المهدية التي اندلعت عام 1881؟",a:["محمد أحمد المهدي","الخليفة عبد الله التعايشي","عبد الرحمن المهدي","عثمان دقنة"]},
-{q:"من أول رئيس وزراء للسودان؟",a:["إسماعيل الأزهري","عبد الله خليل","محمد أحمد محجوب","الصادق المهدي"]},
-{q:"في أي عام وقعت معركة كرري بين جيش الخليفة وجيش كتشنر؟",a:["1898","1897","1899","1896"]},
-{q:"كانت مدينة مروي الأثرية (البجراوية) عاصمةً لأي مملكة؟",a:["مملكة كوش","مملكة المقرة","مملكة علوة","مملكة نوباتيا"]},
-{q:"أين يقع مبنى «الدفوفة» الضخم المشيّد من الطوب اللبن؟",a:["كرمة","نبتة","مروي","دنقلا العجوز"]},
-{q:"من قائد الحملة التي هزمها المهدي في معركة شيكان عام 1883؟",a:["هكس باشا","غوردون باشا","كتشنر","ونجت"]},
-{q:"أي ملك بنى أكبر هرم في منطقة نوري؟",a:["ترهاقا","بعانخي","شباكا","أسبلتا"]},
-{q:"في أي مدينة وُقّعت الاتفاقية التي أنهت الحرب الأهلية الأولى في السودان؟",a:["أديس أبابا","نيفاشا","الدوحة","أبوجا"]}
+{q:"متى نال السودان استقلاله؟",a:["1 يناير 1955","1 يناير 1956","1 يناير 1954","1 يناير 1957"]},
+{q:"أين يلتقي النيل الأزرق بالنيل الأبيض؟",a:["عطبرة","ود مدني","الخرطوم","كوستي"]},
+{q:"من قائد الثورة المهدية التي اندلعت عام 1881؟",a:["الخليفة عبد الله التعايشي","عثمان دقنة","محمد أحمد المهدي","عبد الرحمن المهدي"]},
+{q:"من أول رئيس وزراء للسودان؟",a:["عبد الله خليل","الصادق المهدي","محمد أحمد محجوب","إسماعيل الأزهري"]},
+{q:"في أي عام وقعت معركة كرري بين جيش الخليفة وجيش كتشنر؟",a:["1896","1897","1899","1898"]},
+{q:"كانت مدينة مروي الأثرية (البجراوية) عاصمةً لأي مملكة؟",a:["مملكة علوة","مملكة المقرة","مملكة كوش","مملكة نوباتيا"]},
+{q:"أين يقع مبنى «الدفوفة» الضخم المشيّد من الطوب اللبن؟",a:["مروي","دنقلا العجوز","كرمة","نبتة"]},
+{q:"من قائد الحملة التي هزمها المهدي في معركة شيكان عام 1883؟",a:["كتشنر","ونجت","غوردون باشا","هكس باشا"]},
+{q:"أي ملك بنى أكبر هرم في منطقة نوري؟",a:["ترهاقا","شباكا","أسبلتا","بعانخي"]},
+{q:"في أي مدينة وُقّعت الاتفاقية التي أنهت الحرب الأهلية الأولى في السودان؟",a:["نيفاشا","الدوحة","أديس أبابا","أبوجا"]}
 ];
 const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -169,6 +169,9 @@ const SFX=(()=>{let ctx=null,master=null,music=null,bed=null,bytes=null,on=true;
   document.addEventListener("pointerdown",e=>{api.unlock();if(e.target.closest&&e.target.closest(".btn,.ans,.mute"))api.tap()},true);
   return api})();
 
+/* ---------- device id (kept apart from the game state) ---------- */
+const DEV=(()=>{try{let d=localStorage.getItem("sudan71Dev");if(!d){d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem("sudan71Dev",d)}return d}catch(e){return ""}})();
+const post=(o,ms)=>Promise.race([fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(r=>r.json()),new Promise((_,rej)=>setTimeout(()=>rej("timeout"),ms||15000))]);
 /* ---------- state ---------- */
 let S=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -187,9 +190,12 @@ function lobby(intro){
   f.onsubmit=async e=>{e.preventDefault();const name=nm.value.trim().replace(/\s+/g," ");if(!name){nm.focus();return}err.textContent="";
     go.disabled=true;go.textContent="جارٍ التحقق…";
     let names=null;try{const r=await Promise.race([fetch(API,{cache:"no-store"}).then(r=>r.json()),new Promise(r=>setTimeout(()=>r(null),5000))]);if(r&&r.ok)names=(r.board||[]).map(x=>normName(x.t))}catch(e){}
+    if(names&&names.includes(normName(name))){go.disabled=false;go.textContent="ابدأ التحدي";err.textContent="هذا الاسم مسجّل مسبقًا، يُرجى كتابته بصيغة مختلفة";nm.focus();return}
+    let st=null;try{st=await post({op:"start",team:name,dev:DEV},10000)}catch(e){}
     go.disabled=false;go.textContent="ابدأ التحدي";
-    if(names&&names.includes(normName(name))){err.textContent="هذا الاسم مسجّل مسبقًا، يُرجى كتابته بصيغة مختلفة";nm.focus();return}
-    S={v:"game",team:name,seed:Math.floor(Math.random()*2147483646)+1,i:0,inQ:-1,correct:0,ms:0,log:[],sent:false};save();question()};
+    if(st&&st.error==="dup"){err.textContent="هذا الاسم مسجّل مسبقًا، يُرجى كتابته بصيغة مختلفة";nm.focus();return}
+    if(!st||!st.ok){err.textContent="تعذّر الاتصال، يُرجى المحاولة مرة أخرى";return}
+    S={v:"game",team:name,seed:Math.floor(Math.random()*2147483646)+1,i:0,inQ:-1,tok:st.tok,ans:[],res:null};save();question()};
 }
 
 /* ---------- question ---------- */
@@ -215,9 +221,8 @@ function question(enter){
     if(sec<last&&sec>0){last=sec;SFX.tick(sec)}
     if(left<=0){clearInterval(timer);answer(-1,null)}},100);
   function answer(k,btn){if(locked)return;locked=true;clearInterval(timer);
-    const el=Math.min(TIME*1000,performance.now()-t0),ok=k===0;
-    if(ok){S.correct++;S.ms+=Math.round(el)}
-    S.log.push(k);S.inQ=-1;S.i++;save();SFX.lock();
+    const el=Math.min(TIME*1000,performance.now()-t0);
+    S.ans.push({p:k<0?null:q.a[k],ms:Math.round(k<0?TIME*1000:el)});S.inQ=-1;S.i++;save();SFX.lock();
     app.querySelectorAll(".ans").forEach(b=>{b.disabled=true;if(b!==btn)b.classList.add("dim")});if(btn)btn.classList.add("ch");
     document.getElementById("lock").textContent=k<0?"انتهى الوقت":"✓ تم تسجيل إجابتك";
     setTimeout(()=>{if(S.i>=QS.length){finish();return}const m=app.querySelector('.qmain');if(m)m.classList.add('out');sunKick();setTimeout(()=>question(true),340)},k<0?900:520)}
@@ -226,22 +231,20 @@ function question(enter){
 /* ---------- end ---------- */
 function finish(){S.v="end";save();SFX.stopBed();endScreen(true)}
 function endScreen(fresh){
-  view("e");const code=vcode(S.team,S.correct);
+  view("e");const r=S.res;
   app.innerHTML=`<div class="page withsig">${LOGO}<div class="main pop">
     <div class="cert"><div class="eyb">اكتمل التحدي</div><div class="nm">${esc(S.team)}</div>
-    
-    <div class="pts"><b>${fmt(points(S.correct,S.ms))}</b></div>
-    <div class="lbl">${S.correct}/${QS.length}</div><div class="code">${code}</div></div>
+    ${r?`<div class="pts"><b>${fmt(r.pts)}</b></div><div class="lbl">${r.c}/${QS.length}</div><div class="code">${esc(r.code)}</div>`:`<div class="lbl" id="calc">جارٍ احتساب النتيجة…</div>`}</div>
     <div class="ann">يُعلَن الفائزون خلال الحفل</div><div class="st" id="st" role="status"></div></div>${SCENE}</div>`;
-  if(fresh){confetti();SFX.fanfare()}
-  submit();
+  if(r){if(fresh){confetti();SFX.fanfare()}return}
+  submit(0);
 }
-async function submit(){const st=document.getElementById("st");
-  if(S.sent){st.textContent="";return}
-  st.className="st";st.textContent="";
-  try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({team:S.team,correct:S.correct,ms:S.ms,code:vcode(S.team,S.correct)})});
-    const j=await r.json();if(!j.ok)throw 0;S.sent=true;save();st.textContent=""}
-  catch(e){st.className="st bad";st.innerHTML='تعذّر حفظ النتيجة. <button id="re">أعد المحاولة</button>';document.getElementById("re").onclick=submit}
+async function submit(n){const st=document.getElementById("st");if(st){st.className="st";st.textContent=""}
+  try{const j=await post({op:"submit",team:S.team,dev:DEV,tok:S.tok,ans:S.ans},20000);if(!j||!j.ok)throw j&&j.error||0;
+    S.res={c:j.c,ms:j.ms,code:j.code,pts:j.pts};save();endScreen(true)}
+  catch(e){ if(e==="token"||e==="invalid"){if(st){st.className="st bad";st.textContent="تعذّر احتساب النتيجة، يُرجى مراجعة المنظّمين"}return}
+    if(n<4){setTimeout(()=>submit(n+1),1500*(n+1)+Math.random()*1500);return}
+    if(st){st.className="st bad";st.innerHTML='تعذّر حفظ النتيجة. <button id="re">أعد المحاولة</button>';document.getElementById("re").onclick=()=>submit(0)}}
 }
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=document.getElementById("cf"),x=c.getContext("2d"),d=Math.min(2,devicePixelRatio||1);
   c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0);const C=["#B0122B","#005A24","#16120F","#ffffff","#C9A75E"];
@@ -255,7 +258,7 @@ addEventListener("hashchange",()=>{if(location.hash===RESET){try{localStorage.re
 S=load();
 if(!S)lobby(true);
 else if(S.v==="end")endScreen(false);
-else{if(S.inQ===S.i&&S.i<QS.length){S.log.push(-2);S.i++;S.inQ=-1;save()} /* left mid-question: that question counts as unanswered */
+else{if(S.inQ===S.i&&S.i<QS.length){S.ans.push({p:null,ms:TIME*1000});S.i++;S.inQ=-1;save()} /* left mid-question: that question counts as unanswered */
   S.i>=QS.length?finish():question()}
 document.addEventListener("keydown",e=>{const n="1234".indexOf(e.key);if(n>=0){const b=app.querySelectorAll(".ans")[n];if(b&&!b.disabled)b.click()}});
 </script>

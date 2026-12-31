@@ -42,9 +42,9 @@ body.intro.go #isig{animation:isigOut .6s ease both}
 .col{height:400px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
 .lead{transition:transform 1.1s cubic-bezier(.65,0,.35,1)}
 body:not(.play) .lead{transform:translateX(310px) scale(1.3)}
-#logo{position:absolute;height:156px;width:auto;left:800px;top:52px;transform:translateX(-50%);z-index:6;cursor:default;animation:logoIn .9s cubic-bezier(.2,.8,.2,1) .2s both;
+#logo{position:absolute;height:148px;width:auto;left:800px;top:38px;transform:translateX(-50%);z-index:6;cursor:default;animation:logoIn .9s cubic-bezier(.2,.8,.2,1) .2s both;
   transition:left 1.1s cubic-bezier(.65,0,.35,1),top 1.1s cubic-bezier(.65,0,.35,1),height 1.1s cubic-bezier(.65,0,.35,1)}
-body.play #logo{left:490px;top:112px;height:120px}
+body.play #logo{left:490px;top:92px;height:116px}
 body.showwin #logo{left:800px;top:26px;height:120px}
 @keyframes logoIn{from{opacity:0;transform:translateX(-50%) translateY(18px)}to{opacity:1;transform:translateX(-50%)}}
 .mk{position:relative;animation:thud .28s ease-out 1.97s both}.mk .st{position:absolute;width:62px;right:-24px;top:58%;z-index:2}
@@ -67,9 +67,9 @@ body.showwin .win{opacity:1;pointer-events:auto}
 body.showwin .wt{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) .9s both}body.showwin .ws{animation:fadeUp .8s ease 1.2s both}
 .wt{font-weight:700;font-size:58px;color:var(--gold);margin-top:6px;line-height:1.15}
 .ws{font-weight:500;font-size:18px;color:var(--soft)}
-.pod{display:flex;align-items:flex-end;gap:28px;margin-top:22px}
-.pc{width:290px;border-radius:20px;padding:26px 20px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;box-shadow:0 16px 34px rgba(40,25,10,.25);opacity:0;transform:translateY(30px);position:relative;overflow:hidden}
-.p1{background:linear-gradient(150deg,#E8CB72 0%,#D7B356 50%,#C49E42 100%);width:330px;height:290px}.p2{background:linear-gradient(150deg,#E3E6EA 0%,#CDD1D7 50%,#B7BCC4 100%);height:245px}.p3{background:linear-gradient(150deg,#DDA77A 0%,#C88F60 50%,#B37A4C 100%);height:210px}
+.pod{display:flex;align-items:flex-end;gap:28px;margin-top:30px}
+.pc{width:290px;border-radius:20px;padding:34px 20px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;box-shadow:0 16px 34px rgba(40,25,10,.25);opacity:0;transform:translateY(30px);position:relative;overflow:hidden}
+.p1{background:linear-gradient(150deg,#E8CB72 0%,#D7B356 50%,#C49E42 100%);width:330px;height:320px}.p2{background:linear-gradient(150deg,#E3E6EA 0%,#CDD1D7 50%,#B7BCC4 100%);height:280px}.p3{background:linear-gradient(150deg,#DDA77A 0%,#C88F60 50%,#B37A4C 100%);height:252px}
 .pc{color:#2a1f10}.p1 .nm,.p2 .nm,.p3 .nm{color:#2a1f10}.p1 .sc,.p2 .sc,.p3 .sc,.p1 .cc,.p2 .cc,.p3 .cc{color:#2a1f10}
 .p1::after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,248,225,.75);border-radius:14px;pointer-events:none}
 .pc::before{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);pointer-events:none}
@@ -109,9 +109,9 @@ body.wait #stage{display:none}
 /* 1 the logo, presented alone with a light sweep; it waits there until the next press */
 body.intro #logo{animation:logoUp .7s ease .3s both!important}
 body.intro.go #logo{animation:logoSettle 1.2s cubic-bezier(.6,0,.25,1) both!important}
-@keyframes logoUp{from{opacity:0;transform:translateX(-50%) translateY(272px) scale(2.6)}to{opacity:1;transform:translateX(-50%) translateY(272px) scale(2.6)}}
-@keyframes logoSettle{from{transform:translateX(-50%) translateY(272px) scale(2.6)}to{transform:translateX(-50%) translateY(0) scale(1)}}
-body.intro #shine{display:block;transform:translateX(-50%) translateY(272px) scale(2.6);animation:sweep8 8s ease-in-out 1.6s infinite}
+@keyframes logoUp{from{opacity:0;transform:translateX(-50%) translateY(290px) scale(2.74)}to{opacity:1;transform:translateX(-50%) translateY(290px) scale(2.74)}}
+@keyframes logoSettle{from{transform:translateX(-50%) translateY(290px) scale(2.74)}to{transform:translateX(-50%) translateY(0) scale(1)}}
+body.intro #shine{display:block;transform:translateX(-50%) translateY(290px) scale(2.74);animation:sweep8 8s ease-in-out 1.6s infinite}
 body.intro.go #shine{display:none}
 @keyframes sweep8{0%{background-position:0 0}15%,100%{background-position:100% 0}}
 @keyframes sweep3{from{background-position:0 0}to{background-position:100% 0}}
@@ -140,6 +140,11 @@ body.intro.go .stamp{animation-delay:11.4s!important}body.intro.go .ink{animatio
 body.intro.go .sig{animation-delay:12.6s!important}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 #tip{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;background:rgba(30,50,100,.85);display:grid;place-items:center;opacity:0;transition:opacity .3s;z-index:50;pointer-events:none}#tip.on{opacity:1}#tip svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@font-face{font-family:AventiAM;src:url(assets/aventi-am.woff2) format("woff2");font-display:block}
+.am{text-align:center;color:#6B4A22;line-height:1;animation:fadeUp .9s cubic-bezier(.2,.8,.2,1) .35s both}
+.am1{font-family:AventiAM,serif;font-size:34px;letter-spacing:.24em;padding-left:.24em;white-space:nowrap}
+.am1 sup{font-size:.48em;letter-spacing:0;vertical-align:.95em;margin:0 .7em 0 .06em}
+.am2{font-family:Messiri,"El Messiri",serif;font-weight:500;font-size:21px;letter-spacing:.01em;margin-top:10px}
 </style>
 </head>
 <body class="wait">
@@ -149,8 +154,9 @@ body.intro.go .sig{animation-delay:12.6s!important}
   <div class="dv"></div>
   <div class="cols">
     <div class="col lead">
-      <div style="height:120px"></div>
-      <div class="mk"><img class="press" src="assets/n71.png" alt="71st" style="height:160px;animation-delay:.55s"><span class="ink"></span><img class="st stamp" src="assets/stamp.png" alt="1956"></div>
+      <div style="height:114px"></div>
+      <div class="am"><div class="am1">2<sup>nd</sup>ANNUAL MEETING</div><div class="am2">in celebration of the</div></div>
+      <div class="mk"><img class="press" src="assets/n71.png" alt="71st" style="height:132px;animation-delay:.55s"><span class="ink"></span><img class="st stamp" src="assets/stamp.png" alt="1956"></div>
       <img class="press" src="assets/title.png" alt="Sudan Independence Day" style="width:540px;animation-delay:.95s">
     </div>
     <div class="col">
@@ -159,7 +165,7 @@ body.intro.go .sig{animation-delay:12.6s!important}
   </div>
   <div class="win" id="win">
     <div style="height:146px;flex:none"></div>
-    <div class="wt">The Winners</div><div class="ws">The Sudan History Challenge</div>
+    <div class="wt">The Winners</div>
     <div class="pod" id="pod"></div>
   </div>
   <img id="logo" class="logoBtn" src="assets/logo-hd.png" alt="Leventis"><div id="shine"></div><div id="isig">Connecting Global Innovation For Better Health</div>

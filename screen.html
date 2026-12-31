@@ -117,7 +117,7 @@ body.intro.go #shine{display:none}
 @keyframes sweep3{from{background-position:0 0}to{background-position:100% 0}}
 /* while the logo waits, the Sudan scene stays hidden */
 body.intro:not(.go) :is(.sceneBox,.band,.cols,.dv,.sig){visibility:hidden}
-body.intro:not(.go) :is(.band,.press,.stamp,.ink,.mk,.sig,.sun,.sun img,.front,.shimmer){animation:none!important}
+body.intro:not(.go) :is(.band,.am,.press,.stamp,.ink,.mk,.sig,.sun,.sun img,.front,.shimmer){animation:none!important}
 /* 2 the Nile, then each bank rises from behind the water with its own reflection */
 body.intro.go .l-water{animation:nileIn 1.3s cubic-bezier(.25,.8,.25,1) 1.6s both}
 @keyframes nileIn{from{opacity:0;transform:scaleX(.6)}to{opacity:1;transform:none}}
@@ -133,7 +133,8 @@ body.intro.go .sun img{animation-delay:8.1s!important}
 body.intro.go .shimmer{animation:shim 7s linear 8.6s infinite,appear .6s linear 8.6s both!important}
 /* 4 the bands, the 71, the title, the stamp, the slogan, one at a time */
 body.intro.go .band{animation-delay:8.3s!important}
-body.intro.go .mk .press{animation-delay:9.4s!important}
+body.intro.go .am{animation-delay:8.9s!important}
+body.intro.go .mk .press{animation-delay:9.5s!important}
 body.intro.go .lead>img.press{animation:titleIn .9s cubic-bezier(.2,.8,.2,1) 10.4s both!important}
 @keyframes titleIn{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
 body.intro.go .stamp{animation-delay:11.4s!important}body.intro.go .ink{animation-delay:11.94s!important}body.intro.go .mk{animation-delay:11.92s!important}
@@ -203,7 +204,7 @@ loadTop();setInterval(()=>{if(!B.classList.contains("showwin"))loadTop()},20000)
 function podium(list){const sfx=["st","nd","rd"],cls=["p1","p2","p3"];
   const card=i=>{const r=list[i];return `<div class="pc ${cls[i]}${r?"":" empty"}"><div class="rk"><span>${i+1}<sup>${sfx[i]}</sup></span></div><div class="nm">${r?esc(r.t):"—"}</div><div class="sc">${r?Math.max(0,Math.round(1100*r.c-(r.ms||0)/150)).toLocaleString("en-US")+" <small>pts</small>":""}</div><div class="cc">${r?r.c+"/10 correct":""}</div></div>`};
   document.getElementById("pod").innerHTML=card(1)+card(0)+card(2)}
-function replayPress(){const d=[[".mk .press",".55s"],[".lead>img.press",".95s"],[".stamp","1.45s"],[".ink","1.99s"],[".mk","1.97s"]];
+function replayPress(){const d=[[".am",".35s"],[".mk .press",".55s"],[".lead>img.press",".95s"],[".stamp","1.45s"],[".ink","1.99s"],[".mk","1.97s"]];
   d.forEach(([q,t])=>document.querySelectorAll(q).forEach(el=>{el.style.animation="none";void el.offsetWidth;el.style.animation="";el.style.setProperty("animation-delay",t,"important")}))}
 /* F = fullscreen;  W or double-click the logo = winners on/off;  Left / Up / PageUp / Backspace = back */
 let busy=false,rv=0;
@@ -230,7 +231,7 @@ let muted=false;function mute(){muted=!muted;sting.muted=music.muted=muted;
   tip.className="on";clearTimeout(tip.t);tip.t=setTimeout(()=>tip.className="",1500)}
 function toLogo(){if(B.classList.contains("wait"))return;rv=0;B.classList.remove("showwin","play","go");
   document.querySelectorAll("#pod .rev").forEach(e=>e.classList.remove("rev"));
-  document.querySelectorAll(".press,.stamp,.ink,.mk").forEach(el=>el.style.removeProperty("animation-delay"));
+  document.querySelectorAll(".am,.press,.stamp,.ink,.mk").forEach(el=>el.style.removeProperty("animation-delay"));
   if(!B.classList.contains("intro")){B.classList.add("intro")}musicOn=false;fadeTo(0,1200)}
 addEventListener("keydown",e=>{const k=e.key;
   if(k==="m"||k==="M"){mute();return}
